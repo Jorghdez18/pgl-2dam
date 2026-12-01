@@ -28,6 +28,7 @@ export default function Index() {
         <Link href="/stack/p20" style={styles.enlace}>Práctica 20: Primer Stack</Link>
         <Link href="/stack/p21" style={styles.enlace}>Práctica 21: Stack con parámetros</Link>
         <Link href="/stack/p22" style={styles.enlace}>Práctica 22: Personalizar cabecera</Link>
+        <Link href="/drawer/p23" style={styles.enlace}>Práctica 23: Drawer Navigation</Link>
 
       </ScrollView>
     </SafeAreaView>

@@ -24,6 +24,7 @@ export default function RootLayout() {
       <Stack.Screen name="stack/p20" options={{ headerShown: false }} />
       <Stack.Screen name="stack/p21" options={{ headerShown: false }} />
       <Stack.Screen name="stack/p22" options={{ headerShown: false }} />
+      <Stack.Screen name="drawer/p23" options={{ headerShown: false }} />
 
     </Stack>
   );
