@@ -1821,3 +1821,37 @@ Para esta práctica se ha ampliado la estructura del proyecto creando un espacio
 ![](./img/dossier22b.png)
 
 ---
+
+# Tarea 23:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es implementar un menú lateral desplegable (**`Drawer Navigation`**) utilizando el componente `Drawer` integrado en **Expo Router** (`expo-router/drawer`) junto con las bibliotecas compatibles de animaciones y gestos (`react-native-reanimated`, `react-native-worklets` y `react-native-gesture-handler`). De este modo, se permite navegar entre distintas secciones («Inicio» y «Acerca de») deslizando desde el borde izquierdo o pulsando el botón superior, manteniendo aislado el ejercicio dentro de `src/app/drawer/p23/`.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Instalación y Creación:** Instalación de las dependencias de gestos y animaciones compatibles con el SDK de Expo, creación del directorio `src/app/drawer/p23/` con su archivo `_layout.tsx` y las pantallas `index.tsx` y `about.tsx`, registrando la ruta en `_layout.tsx` raíz (`headerShown: false`) y en el índice general (`index.tsx`).
+2. **Implementación:** Configuramos el contenedor `<Drawer>` en `src/app/drawer/p23/_layout.tsx` definiendo los títulos y etiquetas laterales (`drawerLabel`) de cada vista. En `index.tsx` añadimos controles con `router.push()` y `router.replace()` para navegar a «Acerca de» o regresar al menú principal de prácticas, mientras que `about.tsx` muestra la segunda sección del menú lateral.
+3. **Pruebas:** Ejecución en el emulador de Android Studio comprobando que el menú lateral se despliega correctamente mediante gesto táctil y desde el icono superior, permitiendo alternar entre las dos pantallas y volver al índice general.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la estructura del proyecto creando un espacio de rutas independiente para la navegación Drawer:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/app/drawer/p23/_layout.tsx`:** Configura el navegador lateral `Drawer` y define las opciones visuales (`title` y `drawerLabel`) de cada pantalla.
+* **`src/app/drawer/p23/index.tsx`:** Pantalla inicial del menú lateral con controles para navegar a la segunda vista o regresar al índice general.
+* **`src/app/drawer/p23/about.tsx`:** Segunda pantalla accesible desde el panel lateral desplegable.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `drawer/p23` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier23a.png)
+![](./img/dossier23b.png)
+
+---
