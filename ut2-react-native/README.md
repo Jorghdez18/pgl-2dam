@@ -1787,3 +1787,37 @@ Para esta práctica se ha ampliado el proyecto creando un nuevo subdirectorio ai
 
 
 ---
+
+# Tarea 22:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es aprender a personalizar la apariencia y el comportamiento de la barra de navegación superior (**`Stack`**) mediante `screenOptions` y `options` en Expo Router. Para ello, se configura un color de fondo personalizado, se alinea el título en el centro en color blanco utilizando el nombre propio y se oculta el botón visual de retroceso (`headerBackVisible: false`) para comprobar que los gestos de navegación del sistema Android siguen funcionando.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación del subdirectorio `src/app/stack/p22/` con su propio archivo `_layout.tsx` y las dos pantallas (`index.tsx` y `segunda.tsx`), registrando la nueva ruta en el `_layout.tsx` raíz (`headerShown: false`) y añadiendo el acceso en el índice general (`index.tsx`).
+2. **Implementación:** Configuramos `screenOptions` en `src/app/stack/p22/_layout.tsx` aplicando `headerStyle: { backgroundColor: '#216c76' }`, `headerTintColor: '#fff'`, `headerTitleAlign: 'center'` y `headerBackVisible: false`, definiendo el nombre propio como título de la pantalla inicial y conectando ambas vistas mediante `router.push()` y `router.back()`.
+3. **Pruebas:** Ejecución en el emulador de Android Studio comprobando la correcta visualización de la cabecera centrada en blanco sobre fondo azul petróleo, la ausencia de la flecha visual de retroceso y la posibilidad de regresar a la pantalla anterior mediante el gesto lateral de Android.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la estructura del proyecto creando un espacio de rutas independiente para personalizar la cabecera del Stack:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/app/stack/p22/_layout.tsx`:** Configura las opciones globales de estilo de la cabecera, la alineación centrada, el color del texto y la ocultación del botón visual de retroceso.
+* **`src/app/stack/p22/index.tsx`:** Pantalla inicial con título personalizado y controles para navegar hacia la segunda vista o regresar al índice.
+* **`src/app/stack/p22/segunda.tsx`:** Segunda pantalla apilada que permite comprobar el retorno mediante gestos del sistema o con `router.back()`.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `stack/p22` en la navegación raíz y adición del enlace en el menú principal.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier22a.png)
+![](./img/dossier22b.png)
+
+---
