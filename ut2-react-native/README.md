@@ -3,7 +3,7 @@
 
 * **Módulo:** Programación Multimedia y Dispositivos Móviles (PGL - 2º DAM)
 * **Unidad:** UT2 - React Native
-* **Alumno/a:** [Jorge Hernández Pérez]
+* **Alumno/a:** Jorge Hernández Pérez
 * **Fecha:** 12/11/2026
 
 ---
