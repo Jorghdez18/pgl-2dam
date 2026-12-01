@@ -1751,3 +1751,39 @@ Para esta práctica se ha ampliado la estructura del proyecto creando un espacio
 
 
 ---
+
+# Tarea 21:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es ampliar el patrón de navegación **`Stack`** mediante Expo Router creando un flujo de tres pantallas (`index.tsx`, `segunda.tsx` y `tercera.tsx`) dentro de un espacio de rutas independiente (`src/app/stack/p21/`). Además, se implementa el envío de parámetros entre pantallas utilizando **`router.push()`** junto con el objeto `params`, y su recuperación tipada en la vista de destino mediante **`useLocalSearchParams()`**.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación del directorio `src/app/stack/p21/` con su propio archivo `_layout.tsx` y las pantallas `index.tsx`, `segunda.tsx` y `tercera.tsx`, manteniendo intacto el ejercicio anterior (`p20`) y registrando la nueva ruta en `_layout.tsx` y en el índice general (`index.tsx`).
+2. **Implementación:** Configuramos la pila de tres pantallas en `src/app/stack/p21/_layout.tsx` con sus títulos de cabecera. En la pantalla inicial añadimos un campo `TextInput` para personalizar el nombre de usuario y botones con `router.push()` para navegar a la segunda pantalla o directamente a la tercera enviando `userName`, mientras que en `tercera.tsx` recuperamos dicho parámetro con `useLocalSearchParams<{ userName?: string }>()` y mostramos el saludo correspondiente.
+3. **Pruebas:** Ejecución en el emulador de Android Studio comprobando la navegación hacia la segunda y tercera pantalla, la recepción correcta del nombre enviado en la cabecera y el texto, y el regreso ordenado mediante `router.back()` y el botón físico de atrás de Android.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado el proyecto creando un nuevo subdirectorio aislado dentro de `src/app/stack/`:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/app/stack/p21/_layout.tsx`:** Configura el navegador `Stack` de la práctica y los títulos de cabecera de las tres pantallas.
+* **`src/app/stack/p21/index.tsx`:** Primera pantalla con campo de entrada para el nombre de usuario y navegación mediante `router.push()` hacia las vistas siguientes.
+* **`src/app/stack/p21/segunda.tsx`:** Pantalla intermedia con navegación hacia la tercera vista y botón de retorno.
+* **`src/app/stack/p21/tercera.tsx`:** Pantalla de destino que captura `userName` mediante `useLocalSearchParams()` y lo renderiza en pantalla.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `stack/p21` en la navegación raíz y adición del enlace en el índice general.
+
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier21a.png)
+![](./img/dossier21b.png)
+![](./img/dossier21c.png)
+
+
+---
