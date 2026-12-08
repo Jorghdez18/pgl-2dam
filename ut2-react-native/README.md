@@ -2307,6 +2307,42 @@ Para esta práctica se ha ampliado la arquitectura del proyecto separando la ló
 
 ---
 
+# Tarea 39:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es ampliar la gestión de relaciones muchos a muchos (**`N:M`**) en **`expo-sqlite`** para permitir la eliminación selectiva de vínculos en la tabla intermedia **`propietarios_casas`** sin afectar a los registros almacenados en las tablas principales (`propietarios` y `casas`). Para ello, se incorpora una quinta pestaña («Desvincular») con campos para introducir el identificador del propietario y la referencia catastral del inmueble, ejecutando una sentencia **`DELETE` parametrizada** y comprobando que el resto de asociaciones permanecen intactas.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Ampliación del módulo de persistencia `src/db/catastroDb.ts` (añadiendo `listarAsociaciones` y `eliminarAsociacionPropietarioCasa`), creación de la nueva pestaña `src/app/tabs/p38/desvincular.tsx` y registro de la quinta pestaña en `src/app/tabs/p38/_layout.tsx` conservando intactas todas las pantallas anteriores.
+2. **Implementación:** Programamos en `catastroDb.ts` la función `eliminarAsociacionPropietarioCasa` mediante `db.runAsync('DELETE FROM propietarios_casas WHERE propietario_id = ? AND casa_ref = ?', ...)`, devolviendo el número de filas afectadas (`resultado.changes`) para informar al usuario si la relación existía o no. En `desvincular.tsx` implementamos el formulario controlado junto con una `FlatList` interactiva de asociaciones activas que permite autocompletar los campos al pulsar sobre un vínculo y verificar en tiempo real las relaciones restantes.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando el borrado de una asociación específica entre propietario y vivienda, verificando tanto en la lista de asociaciones activas como en las pestañas de «Propietarios», «Casas» y «Listado» que las entidades principales y las demás relaciones siguen intactas.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la arquitectura de la aplicación catastral manteniendo intactas las entidades principales:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/db/catastroDb.ts`:** Incorpora las funciones `listarAsociaciones()` y `eliminarAsociacionPropietarioCasa()` para consultar y eliminar registros únicamente en la tabla intermedia `propietarios_casas`.
+* **`src/app/tabs/p38/desvincular.tsx`:** Nueva pestaña con formulario por identificador de propietario y referencia catastral, validación de borrado y listado reactivo de asociaciones vigentes.
+* **`src/app/tabs/p38/_layout.tsx`:** Añade la quinta pestaña («Desvincular») al navegador inferior `Tabs` manteniendo el resto de secciones.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier39.png)
+
+---
+
+
+
+
+
 
 
 
