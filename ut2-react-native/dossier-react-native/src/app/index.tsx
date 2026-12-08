@@ -37,6 +37,7 @@ export default function Index() {
         <Link href="/practica29" style={styles.enlace}>Práctica 29: Localización del dispositivo</Link>
         <Link href="/practica30" style={styles.enlace}>Práctica 30: Historial de ubicaciones</Link>
         <Link href="/practica31" style={styles.enlace}>Práctica 31: WebView y noticias RSS</Link>
+        <Link href="/practica32" style={styles.enlace}>Práctica 32: Guardar personas (SQLite)</Link>
 
       </ScrollView>
     </SafeAreaView>
