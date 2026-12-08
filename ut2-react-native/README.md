@@ -1890,3 +1890,42 @@ Para esta práctica se ha ampliado la estructura del proyecto combinando rutas d
 
 ---
 
+# Tarea 25:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es personalizar la apariencia, dimensiones y estructura interna del menú lateral (**`Drawer Navigation`**) mediante las propiedades `screenOptions` y `drawerContent`, conservando intacta la práctica anterior. Además, se analiza el comportamiento del menú al cambiar la orientación de la pantalla entre vertical y horizontal y el efecto de sustituir el contenido predeterminado del panel lateral por enlaces propios.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación de un directorio independiente `src/app/drawer/p25/` con su propio archivo `_layout.tsx`, la vista `about.tsx` y la subcarpeta `tareas/` (`_layout.tsx`, `index.tsx` y `formulario.tsx`), registrando la nueva ruta en `_layout.tsx` raíz y en el índice general (`index.tsx`).
+2. **Implementación:** Configuramos `screenOptions` en `src/app/drawer/p25/_layout.tsx` estableciendo `drawerStyle: { width: 200, backgroundColor: '#e0f2f1' }` y tonos verdes (`#0b776a`). Asimismo, implementamos un componente personalizado `MenuLateralPersonalizado` mediante `drawerContent` con una cabecera de perfil del alumno y botones interactivos conectados a `props.navigation.navigate(...)` para alternar entre vistas y regresar al índice general.
+3. **Pruebas:** Ejecución en dispositivo móvil/emulador girando la pantalla entre orientación vertical y horizontal, verificando el ajuste de la anchura de 200 píxeles, el resaltado de la ruta activa y el funcionamiento de los enlaces personalizados.
+
+### 📝 Observaciones Técnicas
+* **Comportamiento al girar la pantalla:** En dispositivos móviles el `Drawer` utiliza por defecto el modo superpuesto (`front`), por lo que al cambiar entre orientación vertical y horizontal el panel mantiene su anchura de `200` y permanece oculto hasta que el usuario lo despliega mediante gesto lateral o pulsando el icono de menú.
+* **Comportamiento con `drawerContent`:** Al definir `drawerContent`, se reemplaza por completo la lista predeterminada del menú lateral. Por ello, los enlaces automáticos a las pantallas desaparecen y es necesario construir manualmente los accesos utilizando `props.navigation.navigate('nombreRuta')` y `props.state` para identificar la opción activa.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado el proyecto creando un nuevo espacio de rutas aislado dentro de `src/app/drawer/`:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/app/drawer/p25/_layout.tsx`:** Configura el `Drawer` con anchura `200`, colores personalizados y el menú lateral propio (`MenuLateralPersonalizado`) mediante `drawerContent`.
+* **`src/app/drawer/p25/tareas/_layout.tsx`:** Configura el navegador `Stack` interno para el listado y detalle de tareas con el botón de apertura del menú lateral.
+* **`src/app/drawer/p25/tareas/index.tsx` y `formulario.tsx`:** Vistas adaptadas de gestión de tareas conectadas a `TareasContext`.
+* **`src/app/drawer/p25/about.tsx`:** Pantalla personal del alumno adaptada al esquema de colores de la práctica.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `drawer/p25` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier25.png)
+
+---
+
+
