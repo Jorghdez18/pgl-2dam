@@ -2133,6 +2133,42 @@ Para esta práctica se ha ampliado el proyecto siguiendo la estructura modular e
 
 ---
 
+# Tarea 32:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es integrar una base de datos relacional local en React Native utilizando **`expo-sqlite`** y sentencias **SQL** parametrizadas. Para ello, se separa la lógica de persistencia en un módulo independiente (`src/db/personasDb.ts`) que crea la tabla `personas` mediante `CREATE TABLE IF NOT EXISTS` y almacena nuevos registros de forma segura con `runAsync`, devolviendo el identificador generado (`lastInsertRowId`) sin duplicar tablas al reabrir la pantalla.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Instalación y Configuración:** Instalación del paquete `expo-sqlite`, creación del directorio `src/db/` y configuración de `metro.config.js` añadiendo la extensión `.wasm` a `assetExts` para garantizar la compatibilidad tanto en dispositivos móviles como en entorno web.
+2. **Implementación:** Desarrollamos `src/db/personasDb.ts` con la función `obtenerDbPersonas` (que abre `dossier.db`, activa claves externas y asegura la existencia de la tabla `personas`) e `insertarPersona` (que ejecuta `INSERT INTO personas (nombre) VALUES (?)` mediante `runAsync`). En `Practica32Screen.tsx` creamos el formulario controlado que valida el texto introducido, guarda el registro y muestra en pantalla el identificador asignado.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando el alta consecutiva de varias personas, la asignación de identificadores autoincrementales y la ausencia de errores o duplicación de tablas al salir y volver a entrar en la vista.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la arquitectura del proyecto incorporando una capa de persistencia local con SQLite:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/db/personasDb.ts`:** Módulo de acceso a datos que inicializa la base de datos `dossier.db`, crea la tabla `personas` y expone las operaciones SQL parametrizadas.
+* **`src/screens/Practica32Screen.tsx`:** Pantalla principal con formulario de alta, validación de campos y confirmación visual del identificador insertado.
+* **`src/app/practica32.tsx`:** Ruta de Expo Router que expone la pantalla en la navegación.
+* **`metro.config.js`:** Configuración de Metro Bundler para soportar archivos WebAssembly (`.wasm`) requeridos por `expo-sqlite`.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la nueva ruta en la pila `Stack` y adición del enlace en el menú principal.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier32.png)
+
+---
+
+
+
 
 
 
