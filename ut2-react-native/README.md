@@ -1964,4 +1964,40 @@ Para esta práctica se ha ampliado el proyecto combinando componentes reutilizab
 
 ---
 
+# Tarea 27:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es combinar la barra de navegación inferior por pestañas (**`Tab Navigation`**) con una navegación por pila (**`Stack Navigation`**) anidada en Expo Router. De este modo, se permite alternar entre distintas secciones principales («Sección» y «Perfil») mediante iconos vectoriales (`tabBarIcon`) mientras una de las pestañas mantiene su propio historial de navegación hacia una pantalla de detalle sin alterar el estado del resto de pestañas.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación del directorio aislado `src/app/tabs/p27/` con su navegador de pestañas (`_layout.tsx`), la pantalla `perfil.tsx` y la subcarpeta anidada `seccion/` (`_layout.tsx`, `index.tsx` y `detalle.tsx`), registrando la nueva ruta en la navegación raíz y en el índice general.
+2. **Implementación:** Configuramos el componente `<Tabs>` en `src/app/tabs/p27/_layout.tsx` incorporando iconos de `Ionicons` mediante `tabBarIcon` y ocultando la cabecera superior en la pestaña `seccion` (`headerShown: false`) para dar protagonismo al `Stack` interno (`seccion/_layout.tsx`). Dentro de la sección conectamos la pantalla principal con la vista `detalle.tsx` mediante `router.push()` y `router.back()`.
+3. **Pruebas:** Ejecución en el emulador/dispositivo comprobando que al entrar en la pantalla de detalle dentro de la primera pestaña y cambiar después a «Perfil», cada pestaña conserva su propio estado de navegación de forma independiente.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado el proyecto organizando layouts anidados de pestañas y pila dentro de `src/app/tabs/`:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/app/tabs/p27/_layout.tsx`:** Configura el navegador inferior `Tabs` con colores personalizados e iconos vectoriales para cada pestaña.
+* **`src/app/tabs/p27/seccion/_layout.tsx`:** Define el navegador `Stack` interno de la primera pestaña.
+* **`src/app/tabs/p27/seccion/index.tsx` y `detalle.tsx`:** Pantallas principal y de detalle de la primera sección conectadas mediante `router.push()` y `router.back()`.
+* **`src/app/tabs/p27/perfil.tsx`:** Segunda pestaña independiente con la tarjeta de perfil del usuario y acceso de retorno al índice.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `tabs/p27` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier27a.png)
+![](./img/dossier27b.png)
+![](./img/dossier27c.png)
+
+---
+
 
