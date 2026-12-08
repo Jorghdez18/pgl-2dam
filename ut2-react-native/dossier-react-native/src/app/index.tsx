@@ -36,6 +36,7 @@ export default function Index() {
         <Link href="/stack/p28" style={styles.enlace}>Práctica 28: Pokédex (PokeAPI)</Link>
         <Link href="/practica29" style={styles.enlace}>Práctica 29: Localización del dispositivo</Link>
         <Link href="/practica30" style={styles.enlace}>Práctica 30: Historial de ubicaciones</Link>
+        <Link href="/practica31" style={styles.enlace}>Práctica 31: WebView y noticias RSS</Link>
 
       </ScrollView>
     </SafeAreaView>
