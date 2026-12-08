@@ -2037,5 +2037,39 @@ Para esta práctica se ha ampliado la arquitectura del proyecto separando la ló
 
 ---
 
+# Tarea 29:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es gestionar permisos en tiempo de ejecución y acceder al sensor de geolocalización del dispositivo en React Native mediante el módulo **`expo-location`**. Para ello, se desarrolla una pantalla con controles separados para solicitar autorización de ubicación en primer plano (`requestForegroundPermissionsAsync`) y obtener las coordenadas actuales (`getCurrentPositionAsync`), mostrando en pantalla la latitud y longitud o informando claramente si el usuario rechaza el permiso o si ocurre un error al consultar el GPS.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Instalación y Creación:** Instalación del paquete `expo-location` compatible con el SDK de Expo, creación de la pantalla `Practica29Screen.tsx` protegida con `SafeAreaView` y generación de su ruta `practica29.tsx` dentro de `src/app/`, registrando el acceso correspondiente en `_layout.tsx` y en el índice general (`index.tsx`).
+2. **Implementación:** Programamos la función `solicitarPermiso` mediante `Location.requestForegroundPermissionsAsync()` para actualizar el estado visual del permiso (`Concedido` o `Rechazado`), y `obtenerUbicacion` utilizando `Location.getCurrentPositionAsync()` dentro de un bloque `try/catch` para capturar y mostrar `coords.latitude` y `coords.longitude`, además de gestionar los mensajes de error cuando falta autorización o el GPS no responde.
+3. **Pruebas:** Ejecución en dispositivo móvil físico mediante Expo Go verificando los tres escenarios posibles: solicitud y aceptación del permiso, obtención de coordenadas reales del dispositivo y visualización de alertas ante permiso denegado o ubicación desactivada.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado el proyecto siguiendo la estructura modular establecida:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/screens/Practica29Screen.tsx`:** Pantalla principal que gestiona el estado del permiso de ubicación, la consulta asíncrona de coordenadas GPS, el indicador de carga y los mensajes de error.
+* **`src/app/practica29.tsx`:** Ruta de Expo Router que expone la pantalla en la navegación.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la nueva ruta en la pila `Stack` y adición del enlace en el menú principal.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier29.png)
+
+---
+
+
+
 
 
