@@ -39,7 +39,8 @@ export default function Index() {
         <Link href="/practica31" style={styles.enlace}>Práctica 31: WebView y noticias RSS</Link>
         <Link href="/practica32" style={styles.enlace}>Práctica 32: Guardar personas (SQLite)</Link>
         <Link href="/practica33" style={styles.enlace}>Práctica 33: Recuperar personas (SQLite)</Link>
-        <Link href="/tabs/p34" style={styles.enlace}>Práctica 34: Tienda de productos (SQLite)</Link>
+        <Link href="/tabs/p34" style={styles.enlace}>Prácticas 34-36: Tienda y Categorías (SQLite)</Link>
+
 
       </ScrollView> 
     </SafeAreaView>

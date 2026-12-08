@@ -37,6 +37,7 @@ export default function RootLayout() {
       <Stack.Screen name="practica33" options={{ title: 'Práctica 33' }} />
       <Stack.Screen name="tabs/p34" options={{ headerShown: false }} />
 
+
     </Stack>
   );
 }

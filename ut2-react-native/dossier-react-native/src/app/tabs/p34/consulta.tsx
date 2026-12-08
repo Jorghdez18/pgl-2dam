@@ -90,6 +90,13 @@ export default function ConsultaProductosScreen() {
               <Text style={styles.precioItem}>{item.precio.toFixed(2)} €</Text>
             </View>
 
+            <View style={styles.filaCategoria}>
+              <Ionicons name="pricetag-outline" size={14} color="#2e7d32" />
+              <Text style={styles.textoCategoria}>
+                {item.categoria_nombre ? item.categoria_nombre : 'Sin categoría'}
+              </Text>
+            </View>
+
             <View style={styles.detallesItem}>
               <Text style={styles.stockItem}>Stock: {item.stock} uds.</Text>
               {item.descontinuado === 1 ? (
@@ -183,6 +190,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     color: '#2e7d32',
+  },
+  filaCategoria: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  textoCategoria: {
+    fontSize: 13,
+    color: '#2e7d32',
+    fontWeight: '600',
   },
   detallesItem: {
     flexDirection: 'row',

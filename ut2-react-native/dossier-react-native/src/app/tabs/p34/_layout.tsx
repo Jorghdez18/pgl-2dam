@@ -15,9 +15,19 @@ export default function LayoutTabsP34() {
         name="index"
         options={{
           title: 'Alta de Productos',
-          tabBarLabel: 'Nuevo Producto',
+          tabBarLabel: 'Producto',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="add-circle-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="categorias"
+        options={{
+          title: 'Gestión de Categorías',
+          tabBarLabel: 'Categorías',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="pricetags-outline" size={size} color={color} />
           ),
         }}
       />

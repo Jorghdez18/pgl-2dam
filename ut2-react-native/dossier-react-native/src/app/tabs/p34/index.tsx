@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
     ScrollView,
     StyleSheet,
@@ -10,21 +10,29 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import { insertarProducto, obtenerDbTienda } from '../../../db/tiendaDb';
+import {
+    Categoria,
+    insertarProducto,
+    listarCategorias,
+} from '../../../db/tiendaDb';
 
 export default function AltaProductoScreen() {
   const [nombre, setNombre] = useState('');
   const [precio, setPrecio] = useState('');
   const [stock, setStock] = useState('');
   const [descontinuado, setDescontinuado] = useState(false);
+  const [categorias, setCategorias] = useState<Categoria[]>([]);
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState<number | null>(null);
   const [mensajeOk, setMensajeOk] = useState<string | null>(null);
   const [mensajeError, setMensajeError] = useState<string | null>(null);
 
-  useEffect(() => {
-    obtenerDbTienda().catch(() => {
-      setMensajeError('No se pudo inicializar la tabla de productos.');
-    });
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      listarCategorias()
+        .then(lista => setCategorias(lista))
+        .catch(() => setMensajeError('No se pudieron cargar las categorías.'));
+    }, [])
+  );
 
   const guardar = async () => {
     setMensajeOk(null);
@@ -52,13 +60,15 @@ export default function AltaProductoScreen() {
         nombreLimpio,
         precioNum,
         stockNum,
-        descontinuado
+        descontinuado,
+        categoriaSeleccionada
       );
       setMensajeOk(`Producto "${nombreLimpio}" guardado con ID #${id}.`);
       setNombre('');
       setPrecio('');
       setStock('');
       setDescontinuado(false);
+      setCategoriaSeleccionada(null);
     } catch {
       setMensajeError('Error al guardar el producto en SQLite.');
     }
@@ -99,6 +109,46 @@ export default function AltaProductoScreen() {
               onChangeText={setStock}
             />
           </View>
+        </View>
+
+        <Text style={styles.etiqueta}>Categoría asignada</Text>
+        <View style={styles.contenedorChips}>
+          <TouchableOpacity
+            style={[
+              styles.chip,
+              categoriaSeleccionada === null && styles.chipActivo,
+            ]}
+            onPress={() => setCategoriaSeleccionada(null)}
+          >
+            <Text
+              style={[
+                styles.textoChip,
+                categoriaSeleccionada === null && styles.textoChipActivo,
+              ]}
+            >
+              Sin categoría
+            </Text>
+          </TouchableOpacity>
+
+          {categorias.map(cat => {
+            const activa = categoriaSeleccionada === cat.id;
+            return (
+              <TouchableOpacity
+                key={cat.id}
+                style={[styles.chip, activa && styles.chipActivo]}
+                onPress={() => setCategoriaSeleccionada(cat.id)}
+              >
+                <Text
+                  style={[
+                    styles.textoChip,
+                    activa && styles.textoChipActivo,
+                  ]}
+                >
+                  {cat.nombre}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
 
         <View style={styles.filaSwitch}>
@@ -182,6 +232,31 @@ const styles = StyleSheet.create({
   columna: {
     flex: 1,
     gap: 6,
+  },
+  contenedorChips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  chip: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#81c784',
+    backgroundColor: '#f1f8e9',
+  },
+  chipActivo: {
+    backgroundColor: '#2e7d32',
+    borderColor: '#2e7d32',
+  },
+  textoChip: {
+    fontSize: 13,
+    color: '#1b5e20',
+    fontWeight: '600',
+  },
+  textoChipActivo: {
+    color: '#ffffff',
   },
   filaSwitch: {
     flexDirection: 'row',
