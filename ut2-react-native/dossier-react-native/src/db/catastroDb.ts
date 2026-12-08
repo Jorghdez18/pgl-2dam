@@ -16,6 +16,13 @@ export type PropietarioConCasas = {
   casas: Casa[];
 };
 
+export type AsociacionDetalle = {
+  propietario_id: number;
+  propietario_nombre: string;
+  casa_ref: string;
+  casa_direccion: string;
+};
+
 let dbInstancia: SQLite.SQLiteDatabase | null = null;
 
 export async function obtenerDbCatastro(): Promise<SQLite.SQLiteDatabase> {
@@ -139,4 +146,28 @@ export async function listarPropietariosConCasas(): Promise<PropietarioConCasas[
   }
 
   return resultado;
+}
+
+export async function listarAsociaciones(): Promise<AsociacionDetalle[]> {
+  const db = await obtenerDbCatastro();
+  return await db.getAllAsync<AsociacionDetalle>(`
+    SELECT pc.propietario_id, p.nombre AS propietario_nombre, pc.casa_ref, c.direccion AS casa_direccion
+    FROM propietarios_casas AS pc
+    JOIN propietarios AS p ON p.id = pc.propietario_id
+    JOIN casas AS c ON c.referencia_catastral = pc.casa_ref
+    ORDER BY pc.propietario_id ASC, pc.casa_ref ASC
+  `);
+}
+
+export async function eliminarAsociacionPropietarioCasa(
+  propietarioId: number,
+  referencia: string
+): Promise<number> {
+  const db = await obtenerDbCatastro();
+  const resultado = await db.runAsync(
+    'DELETE FROM propietarios_casas WHERE propietario_id = ? AND casa_ref = ?',
+    propietarioId,
+    referencia.trim().toUpperCase()
+  );
+  return resultado.changes;
 }

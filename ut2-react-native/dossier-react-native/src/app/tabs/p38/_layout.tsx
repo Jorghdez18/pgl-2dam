@@ -42,6 +42,16 @@ export default function LayoutTabsP38() {
         }}
       />
       <Tabs.Screen
+        name="desvincular"
+        options={{
+          title: 'Eliminar Asociación',
+          tabBarLabel: 'Desvincular',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="unlink-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="resumen"
         options={{
           title: 'Propietarios y Casas',
