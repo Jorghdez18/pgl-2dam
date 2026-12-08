@@ -2099,7 +2099,40 @@ Para esta práctica se ha ampliado el proyecto siguiendo la estructura modular e
 
 ![](./img/dossier30.png)
 
---
+---
+
+# Tarea 31:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es integrar contenido web dentro de una aplicación nativa mediante **`react-native-webview`** y procesar fuentes de sindicación **RSS (XML)** utilizando una biblioteca compatible con Expo (**`fast-xml-parser`**). Para ello, se desarrolla una pantalla con selector de modo que permite cargar directamente una página web (`https://reactnative.dev`) o consultar un listado dinámico de noticias obtenidas de un feed RSS público, abriendo cada artículo seleccionado en un `WebView` integrado.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Instalación y Creación:** Instalación de `react-native-webview` y `fast-xml-parser`, creación de la pantalla `Practica31Screen.tsx` protegida con `SafeAreaView` y generación de su ruta `practica31.tsx` dentro de `src/app/`, registrando el acceso correspondiente en `_layout.tsx` y en el índice general (`index.tsx`).
+2. **Implementación:** Programamos la descarga asíncrona del documento XML mediante `fetch` utilizando el feed público de **DEV Community RSS** (`https://dev.to`). Transformamos el XML en objetos JavaScript con `XMLParser` (`processEntities: false` para evitar fallos con entidades HTML), renderizamos títulos, enlaces y fechas con `FlatList` y configuramos un visor `WebView` tanto para la vista web directa como para abrir el enlace de cada noticia pulsada.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando el cambio entre la pestaña de noticias RSS y la web oficial de React Native, la correcta extracción de artículos del feed XML y la navegación dentro del visor web interno.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado el proyecto siguiendo la estructura modular establecida:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/screens/Practica31Screen.tsx`:** Pantalla principal que gestiona el selector de vista (`Noticias RSS` / `Web React Native`), la descarga y parseo del XML con `fast-xml-parser`, el listado con `FlatList` y la apertura de enlaces mediante `WebView`.
+* **`src/app/practica31.tsx`:** Ruta de Expo Router que expone la pantalla en la navegación.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la nueva ruta en la pila `Stack` y adición del enlace en el menú principal.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier31a.png)
+
+---
+
 
 
 
