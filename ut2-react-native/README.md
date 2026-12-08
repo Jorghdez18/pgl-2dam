@@ -2167,6 +2167,40 @@ Para esta práctica se ha ampliado la arquitectura del proyecto incorporando una
 
 ---
 
+# Tarea 33:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es ampliar la persistencia local con **`expo-sqlite`** para recuperar y visualizar todos los registros almacenados en la tabla `personas`. Para ello, se utiliza la consulta tipada **`getAllAsync<Persona>`**, se renderizan los datos mediante **`FlatList`** empleando el identificador como `keyExtractor` y se implementa una función de actualización automática tras insertar nuevos registros.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Reutilización del módulo de base de datos `src/db/personasDb.ts` (función `listarPersonas`), creación de la pantalla `Practica33Screen.tsx` protegida con `SafeAreaView` y generación de su ruta `practica33.tsx` dentro de `src/app/`, manteniendo accesibles tanto la Práctica 32 como la 33 desde el índice general.
+2. **Implementación:** Programamos la función asíncrona `cargarListado` en `Practica33Screen.tsx` para consultar los registros mediante `getAllAsync` al iniciar la pantalla y tras cada nueva alta, mostrando un indicador de carga (`ActivityIndicator`) durante la lectura y renderizando cada registro con su identificador y nombre en una `FlatList` con botón de refresco manual.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando que se recuperan tanto las personas dadas de alta previamente en la Práctica 32 como las nuevas añadidas directamente en esta pantalla, conservando los datos tras cerrar la aplicación.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la interfaz reutilizando la capa de acceso a datos creada anteriormente:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/db/personasDb.ts`:** Módulo compartido de persistencia SQLite que expone `listarPersonas` (`getAllAsync`) e `insertarPersona` (`runAsync`).
+* **`src/screens/Practica33Screen.tsx`:** Pantalla principal que combina el alta rápida de registros con el listado reactivo en `FlatList` y la actualización automática de estado.
+* **`src/app/practica33.tsx`:** Ruta de Expo Router que expone la pantalla en la navegación.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la nueva ruta en la pila `Stack` y adición del enlace en el menú principal.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier33.png)
+
+---
+
+
 
 
 
