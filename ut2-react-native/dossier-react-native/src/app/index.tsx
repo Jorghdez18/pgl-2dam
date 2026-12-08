@@ -32,6 +32,7 @@ export default function Index() {
         <Link href="/drawer/p24" style={styles.enlace}>Práctica 24: Drawer con Tareas y About</Link>
         <Link href="/drawer/p25" style={styles.enlace}>Práctica 25: Personalizar Drawer</Link>
         <Link href="/drawer/p26" style={styles.enlace}>Práctica 26: Aplicación de mascotas</Link>
+        <Link href="/tabs/p27" style={styles.enlace}>Práctica 27: Tabs combinadas con Stack</Link>
 
       </ScrollView>
     </SafeAreaView>
