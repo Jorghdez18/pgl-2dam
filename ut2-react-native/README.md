@@ -2200,40 +2200,43 @@ Para esta práctica se ha ampliado la interfaz reutilizando la capa de acceso a 
 
 ---
 
-# Tarea 34:
+# Tareas 34, 35 y 36:
 
-## 🎯 1. Objetivo de la tarea
-El objetivo de esta actividad es desarrollar una aplicación de gestión de productos alimentarios combinando navegación por pestañas (**`Tab Navigation`**) con persistencia local en **`expo-sqlite`**. Para ello, se construye una consulta dinámica mediante sentencias **`SELECT` parametrizadas** (`WHERE`, `LIKE`, `>=`, `<=` y `ORDER BY`) que filtra los registros almacenados por subcadena de nombre, rango de precios y ordenación alfabética controlada por un componente `Switch`.
+## 🎯 1. Objetivo de las tareas
+El objetivo de este bloque de actividades es construir una aplicación completa de gestión de tienda alimentaria combinando navegación por pestañas (**`Tab Navigation`**) con persistencia relacional local en **`expo-sqlite`**. Para ello, se implementan consultas **`SELECT` parametrizadas** con múltiples filtros dinámicos (subcadena de nombre, rango de precios y ordenación alfabética mediante `Switch`), se crea la entidad **`categorias`** (relación `1:N` mediante clave externa `categoria_id` y migración segura `ALTER TABLE`) y se permite asignar categorías a los productos visualizando la relación mediante **`LEFT JOIN`**.
 
 ---
 
 ## 🛠️ 2. Desarrollo y Pasos Seguidos
 
-1. **Creación:** Creación del módulo de persistencia `src/db/tiendaDb.ts` (tabla `productos` con tipos `INTEGER`, `REAL` y `TEXT`) y del directorio de rutas por pestañas `src/app/tabs/p34/` con su navegador `_layout.tsx` y las pantallas `index.tsx` (alta de alimentos) y `consulta.tsx` (listado con filtros), registrando el acceso en la navegación raíz y en el índice general.
-2. **Implementación:** Programamos en `tiendaDb.ts` las funciones `insertarProducto` (`runAsync`) y `buscarProductos` (`getAllAsync`), construyendo dinámicamente la cláusula `WHERE` con marcadores `?` para evitar inyección SQL y controlando la ordenación ascendente por nombre mediante el estado booleano del `Switch`. En `consulta.tsx` empleamos `useFocusEffect` y `FlatList` para actualizar y mostrar el catálogo cada vez que se añade un artículo o se modifica un filtro.
-3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando el registro de varios productos alimentarios (incluyendo artículos descontinuados), la aplicación combinada de filtros por nombre y precios mínimo/máximo y el cambio instantáneo de ordenación al activar el `Switch`.
+1. **Creación:** Creación del módulo de persistencia `src/db/tiendaDb.ts` (tablas `categorias` y `productos` con `PRAGMA foreign_keys = ON`) y del directorio de pestañas `src/app/tabs/p34/` con su navegador `_layout.tsx` y las tres pantallas: `index.tsx` (alta de productos con selector de categoría), `categorias.tsx` (registro y listado de categorías) y `consulta.tsx` (catálogo filtrado con `LEFT JOIN`), registrando el acceso en la navegación raíz y en el índice general.
+2. **Implementación:** Programamos en `tiendaDb.ts` la migración controlada mediante `PRAGMA table_info(productos)` para añadir `categoria_id` sin perder datos previos, así como las consultas parametrizadas con `LIKE`, `>=`, `<=` y `ORDER BY` controlado por un `Switch`. En `index.tsx` cargamos las categorías existentes mediante `useFocusEffect` para seleccionarlas mediante etiquetas interactivas al guardar un alimento, mientras que `consulta.tsx` muestra el nombre de la categoría asociada junto a cada artículo.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando el alta de categorías únicas, la asignación de categorías al registrar nuevos productos alimentarios, la persistencia de los registros previos tras la migración y el filtrado combinado en el catálogo.
 
 ---
 
 ## 💻 3. Código Implementado
 
-Para esta práctica se ha ampliado la arquitectura del proyecto separando la lógica de consultas SQL parametrizadas de la interfaz por pestañas:
+Para estas tres prácticas se ha unificado la arquitectura de la tienda separando la capa de base de datos relacional de las tres pestañas funcionales:
 
 ### 📂 Archivos Creados y Actualizados
-* **`src/db/tiendaDb.ts`:** Módulo de base de datos SQLite que crea la tabla `productos` y ejecuta las inserciones y búsquedas parametrizadas (`SELECT ... WHERE ... ORDER BY`).
-* **`src/app/tabs/p34/_layout.tsx`:** Configura el navegador inferior `Tabs` con pestañas diferenciadas para el alta y la consulta del catálogo.
-* **`src/app/tabs/p34/index.tsx`:** Pantalla de registro de productos con validación de campos numéricos y selector `Switch` para marcar artículos descontinuados.
-* **`src/app/tabs/p34/consulta.tsx`:** Vista de consulta reactiva con filtros de texto, rango de precios y ordenación alfabética renderizada mediante `FlatList`.
+* **`src/db/tiendaDb.ts`:** Módulo de base de datos SQLite que gestiona las tablas `categorias` y `productos`, la migración `ALTER TABLE` y las consultas `SELECT` parametrizadas con `LEFT JOIN`.
+* **`src/app/tabs/p34/_layout.tsx`:** Configura el navegador inferior `Tabs` integrando las tres pestañas («Producto», «Categorías» y «Consultar»).
+* **`src/app/tabs/p34/index.tsx`:** Formulario de alta de alimentos con validación numérica, interruptor `Switch` para artículos descontinuados y selector dinámico de categorías.
+* **`src/app/tabs/p34/categorias.tsx`:** Pestaña dedicada a registrar nuevas categorías con restricción `UNIQUE` y listarlas mediante `FlatList`.
+* **`src/app/tabs/p34/consulta.tsx`:** Catálogo interactivo con filtros de búsqueda por nombre, precio mínimo/máximo, ordenación alfabética y visualización de la categoría asignada.
 * **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `tabs/p34` en la navegación raíz y adición del enlace en el índice general.
 
 ---
 
 ## 📸 4. Resultado (Capturas de pantalla)
 
-![](./img/dossier34a.png)
-![](./img/dossier34b.png)
+![](./img/dossier34c.png)
+![](./img/dossier34d.png)
+![](./img/dossier34e.png)
 
 ---
+
 
 
 
