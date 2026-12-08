@@ -1,4 +1,3 @@
-
 import * as SQLite from 'expo-sqlite';
 
 export type Categoria = {
@@ -21,6 +20,17 @@ export type FiltrosProducto = {
   precioMin: string;
   precioMax: string;
   ordenAsc: boolean;
+};
+
+export type CategoriaConProductos = {
+  id: number;
+  nombre: string;
+  productos: {
+    id: number;
+    nombre: string;
+    precio: number;
+    stock: number;
+  }[];
 };
 
 let dbInstancia: SQLite.SQLiteDatabase | null = null;
@@ -135,4 +145,33 @@ export async function buscarProductos(filtros: FiltrosProducto): Promise<Product
   `;
 
   return await db.getAllAsync<Producto>(sql, ...parametros);
+}
+
+export async function listarCategoriasConProductos(): Promise<CategoriaConProductos[]> {
+  const db = await obtenerDbTienda();
+
+  const categorias = await db.getAllAsync<Categoria>(
+    'SELECT id, nombre FROM categorias ORDER BY nombre COLLATE NOCASE ASC'
+  );
+
+  const filasRelacionadas = await db.getAllAsync<{
+    id: number;
+    nombre: string;
+    precio: number;
+    stock: number;
+    categoria_id: number;
+  }>(`
+    SELECT p.id, p.nombre, p.precio, p.stock, p.categoria_id
+    FROM productos AS p
+    JOIN categorias AS c ON c.id = p.categoria_id
+    ORDER BY c.nombre COLLATE NOCASE ASC, p.nombre COLLATE NOCASE ASC
+  `);
+
+  return categorias.map(cat => ({
+    id: cat.id,
+    nombre: cat.nombre,
+    productos: filasRelacionadas
+      .filter(p => p.categoria_id === cat.id)
+      .map(({ id, nombre, precio, stock }) => ({ id, nombre, precio, stock })),
+  }));
 }

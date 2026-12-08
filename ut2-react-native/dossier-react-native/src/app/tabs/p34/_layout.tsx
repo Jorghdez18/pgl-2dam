@@ -41,6 +41,16 @@ export default function LayoutTabsP34() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="resumen"
+        options={{
+          title: 'Categorías y Productos',
+          tabBarLabel: 'Por Categoría',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="list-outline" size={size} color={color} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
