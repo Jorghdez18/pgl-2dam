@@ -2069,6 +2069,39 @@ Para esta práctica se ha ampliado el proyecto siguiendo la estructura modular e
 
 ---
 
+# Tarea 30:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es implementar almacenamiento persistente local mediante **`@react-native-async-storage/async-storage`** ampliando la gestión de permisos y geolocalización de la práctica anterior (`expo-location`). Para ello, se registra un historial acumulativo de posiciones (`latitud`, `longitud` y `timestamp`) serializado en formato JSON sin sobrescribir las lecturas previas, permitiendo consultar todas las ubicaciones guardadas incluso después de cerrar y volver a abrir la aplicación.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Instalación y Creación:** Instalación del paquete `@react-native-async-storage/async-storage` compatible con el SDK de Expo, creación de la pantalla `Practica30Screen.tsx` protegida con `SafeAreaView` y generación de su ruta `practica30.tsx` dentro de `src/app/`, registrando el acceso correspondiente en `_layout.tsx` y en el índice general (`index.tsx`).
+2. **Implementación:** Programamos la función `obtenerYGuardarUbicacion` para solicitar el permiso en primer plano, obtener las coordenadas actuales del GPS, recuperar el array previo desde `AsyncStorage` con `getItem` y `JSON.parse`, añadir el nuevo registro con marca de tiempo y persistir la lista actualizada con `setItem` y `JSON.stringify`, mostrando además un mensaje de confirmación en pantalla. Asimismo, implementamos el botón «Historial» para leer y renderizar todos los registros almacenados mediante `FlatList`.
+3. **Pruebas:** Ejecución en dispositivo móvil físico mediante Expo Go guardando varias ubicaciones consecutivas, cerrando completamente la aplicación y comprobando al volver a abrirla que el historial conserva todas las posiciones registradas previamente.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado el proyecto siguiendo la estructura modular establecida:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/screens/Practica30Screen.tsx`:** Pantalla principal que gestiona la solicitud de permisos, la obtención de coordenadas GPS, la lectura y escritura acumulativa en `AsyncStorage` y el renderizado del historial con `FlatList`.
+* **`src/app/practica30.tsx`:** Ruta de Expo Router que expone la pantalla en la navegación.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la nueva ruta en la pila `Stack` y adición del enlace en el menú principal.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier30.png)
+
+--
+
+
 
 
 
