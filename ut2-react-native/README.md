@@ -2339,6 +2339,38 @@ Para esta práctica se ha ampliado la arquitectura de la aplicación catastral m
 
 ---
 
+# Tarea 40:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es implementar **transacciones atómicas** en **`expo-sqlite`** mediante el método **`withExclusiveTransactionAsync`**, partiendo de la aplicación de propietarios y casas. Para ello, se desarrolla la función de acceso a datos **`saveAtOnce(casas: Casa[])`**, que garantiza que un conjunto de viviendas se inserte en bloque o que, ante cualquier fallo (como una clave primaria duplicada), se revierta toda la operación (`rollback`) sin dejar registros guardados a medias.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Ampliación del módulo de persistencia `src/db/catastroDb.ts` (añadiendo la función transaccional `saveAtOnce`), creación de la nueva pestaña `src/app/tabs/p38/lote.tsx` y registro del acceso en `src/app/tabs/p38/_layout.tsx` conservando intactas todas las pantallas anteriores.
+2. **Implementación:** Programamos en `catastroDb.ts` la función `saveAtOnce` ejecutando el bucle de sentencias `INSERT INTO casas` sobre el objeto transaccional `tx` dentro de `db.withExclusiveTransactionAsync`. En `lote.tsx` implementamos dos botones de prueba: uno que inserta un lote válido de tres inmuebles (`TX-101`, `TX-102` y `TX-103`) y otro que fuerza un error controlado de clave primaria duplicada (`TX-201`), capturando la excepción para mostrar un mensaje claro al usuario y refrescando el listado de la tabla `casas` mediante `FlatList`.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando ambos escenarios: al ejecutar el lote con referencia repetida se revierte toda la transacción y no se inserta ninguna vivienda (`TX-201` no aparece en la tabla), mientras que al ejecutar el lote válido se confirman y muestran los tres registros de forma simultánea.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la capa de acceso a datos y el navegador de pestañas de la aplicación catastral:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/db/catastroDb.ts`:** Incorpora la función `saveAtOnce(casas: Casa[])` que agrupa las inserciones en una transacción exclusiva mediante `withExclusiveTransactionAsync`.
+* **`src/app/tabs/p38/lote.tsx`:** Nueva pestaña de pruebas que permite ejecutar tanto el guardado en bloque válido como el caso de error controlado por clave duplicada, mostrando en tiempo real el estado de la tabla `casas`.
+* **`src/app/tabs/p38/_layout.tsx`:** Añade la pestaña («Lote TX») al navegador inferior `Tabs` manteniendo el resto de secciones.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier40.png)
+
+---
+
 
 
 
