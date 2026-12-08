@@ -171,3 +171,18 @@ export async function eliminarAsociacionPropietarioCasa(
   );
   return resultado.changes;
 }
+
+export async function saveAtOnce(casas: Casa[]): Promise<void> {
+  const db = await obtenerDbCatastro();
+
+  await db.withExclusiveTransactionAsync(async tx => {
+    for (const casa of casas) {
+      await tx.runAsync(
+        'INSERT INTO casas (referencia_catastral, direccion) VALUES (?, ?)',
+        casa.referencia_catastral.trim().toUpperCase(),
+        casa.direccion.trim()
+      );
+    }
+  });
+}
+

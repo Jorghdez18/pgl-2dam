@@ -52,6 +52,16 @@ export default function LayoutTabsP38() {
         }}
       />
       <Tabs.Screen
+        name="lote"
+        options={{
+          title: 'Guardado en Lote (TX)',
+          tabBarLabel: 'Lote TX',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="layers-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="resumen"
         options={{
           title: 'Propietarios y Casas',
