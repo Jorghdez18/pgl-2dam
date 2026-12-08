@@ -2269,6 +2269,44 @@ Para esta práctica se ha ampliado la estructura modular de la tienda manteniend
 
 ---
 
+# Tarea 38:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es modelar e implementar una relación muchos a muchos (**`N:M`**) en **`expo-sqlite`** mediante una tabla intermedia con clave primaria compuesta y claves externas (`FOREIGN KEY`). Para ello, se desarrolla una aplicación de gestión catastral con navegación por pestañas (**`Tab Navigation`**) que permite registrar personas propietarias, dar de alta viviendas por referencia catastral, vincular ambas entidades evitando duplicados y consultar el listado completo de propietarios junto con sus propiedades asociadas mediante **`JOIN`** y **`FlatList`**.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación del módulo de persistencia `src/db/catastroDb.ts` (tablas `propietarios`, `casas` y tabla intermedia `propietarios_casas` con `PRIMARY KEY (propietario_id, casa_ref)` y `PRAGMA foreign_keys = ON`) y del directorio aislado `src/app/tabs/p38/` con su navegador `_layout.tsx` y las cuatro pestañas (`index.tsx`, `casas.tsx`, `asociar.tsx` y `resumen.tsx`), registrando el acceso en la navegación raíz y en el índice general.
+2. **Implementación:** Programamos en `catastroDb.ts` las funciones de inserción, validación previa de integridad referencial en `asociarPropietarioCasa` y la consulta relacional `obtenerCasasDePropietario(id)` mediante `INNER JOIN`. En `asociar.tsx` construimos selectores interactivos cargados con `useFocusEffect` para vincular propietarios y casas controlando errores de asociaciones duplicadas, mientras que `resumen.tsx` renderiza mediante `FlatList` cada propietario con sus inmuebles asociados y su salida en `JSON.stringify()`.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando el alta de varias personas propietarias y casas, la creación de asociaciones múltiples (un propietario con varias casas y una casa compartida por varios propietarios), el bloqueo de relaciones duplicadas y la visualización correcta en la pestaña de listado.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la arquitectura del proyecto separando la lógica relacional `N:M` en SQLite de las cuatro pestañas funcionales:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/db/catastroDb.ts`:** Módulo de base de datos SQLite que define las tablas `propietarios`, `casas` y `propietarios_casas`, valida las claves externas y expone la consulta `obtenerCasasDePropietario` mediante `JOIN`.
+* **`src/app/tabs/p38/_layout.tsx`:** Configura el navegador inferior `Tabs` integrando las cuatro pestañas («Propietarios», «Casas», «Asociar» y «Listado»).
+* **`src/app/tabs/p38/index.tsx` y `casas.tsx`:** Pantallas de registro y consulta individual de personas propietarias e inmuebles por referencia catastral.
+* **`src/app/tabs/p38/asociar.tsx`:** Vista con selectores dinámicos para establecer relaciones `N:M` entre propietarios y casas existentes.
+* **`src/app/tabs/p38/resumen.tsx`:** Listado relacional mediante `FlatList` que muestra cada propietario junto a sus viviendas vinculadas y su representación en `JSON.stringify()`.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `tabs/p38` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier38a.png)
+![](./img/dossier38b.png)
+![](./img/dossier38c.png)
+![](./img/dossier38d.png)
+
+---
+
 
 
 
