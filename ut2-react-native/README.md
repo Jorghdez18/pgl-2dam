@@ -1855,3 +1855,38 @@ Para esta práctica se ha ampliado la estructura del proyecto creando un espacio
 ![](./img/dossier23b.png)
 
 ---
+
+# Tarea 24:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es combinar dos patrones de navegación en Expo Router: un menú lateral desplegable (**`Drawer Navigation`**) y una navegación por pila (**`Stack Navigation`**). Para ello, se configura un `Drawer` principal que permite alternar entre un flujo anidado de gestión de tareas (reutilizando `TareasContext` y sus vistas de listado y formulario de la práctica 23) y una pantalla personal (`AboutScreen`) con los datos del alumno.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Instalación y Creación:** Instalación de `@react-navigation/drawer` junto con las dependencias de gestos y animaciones compatibles con el SDK de Expo. Creación del directorio `src/app/drawer/p24/` con su archivo `_layout.tsx`, la vista `about.tsx` y la subcarpeta anidada `tareas/` (`_layout.tsx`, `index.tsx` y `formulario.tsx`), registrando la ruta en la navegación raíz y en el índice general.
+2. **Implementación:** Envolvimos el componente `<Drawer>` en `src/app/drawer/p24/_layout.tsx` con `TareasProvider` para compartir el estado de las tareas. Configuramos un navegador `Stack` dentro de `tareas/_layout.tsx` incorporando un botón en la cabecera (`headerLeft`) para desplegar el menú lateral junto al deslizamiento táctil, y desarrollamos `about.tsx` con la tarjeta de información personal del alumno.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando que el menú lateral despliega correctamente ambas opciones, que las tareas creadas o modificadas dentro del Stack anidado conservan su estado y que la pantalla «Acerca de» muestra los datos personales.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la estructura del proyecto combinando rutas de menú lateral y navegación en pila de forma aislada:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/app/drawer/p24/_layout.tsx`:** Configura el navegador `Drawer` principal, envuelve las rutas con `TareasProvider` y define las opciones del menú lateral.
+* **`src/app/drawer/p24/tareas/_layout.tsx`:** Define el navegador `Stack` interno para el listado y detalle de tareas con acceso directo al menú lateral.
+* **`src/app/drawer/p24/tareas/index.tsx` y `formulario.tsx`:** Pantallas reutilizadas de listado y creación/edición conectadas al contexto global de tareas.
+* **`src/app/drawer/p24/about.tsx`:** Pantalla informativa con los datos personales y académicos del alumno.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `drawer/p24` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier24.png)
+
+---
+
