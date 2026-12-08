@@ -2000,4 +2000,42 @@ Para esta práctica se ha ampliado el proyecto organizando layouts anidados de p
 
 ---
 
+# Tarea 28:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es consumir servicios web externos (APIs REST) en React Native mediante la API nativa **`fetch`** con `async/await` y el tratamiento de respuestas JSON (`response.ok`). Para ello, se desarrolla una aplicación Pokédex conectada a **PokeAPI** que muestra un listado de Pokémon con su imagen y nombre mediante `FlatList`, permite filtrar resultados y abre una pantalla de detalle dinámica gestionando los estados de carga, ausencia de resultados y error de conexión.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación de la capa de acceso a datos `src/api/pokemon.ts`, el componente reutilizable `src/components/PokemonCard.tsx` y el directorio aislado `src/app/stack/p28/` con su navegador `_layout.tsx`, la pantalla de listado `index.tsx` y la ruta dinámica `[id].tsx`, registrando el acceso en la navegación raíz y en el índice general.
+2. **Implementación:** Programamos en `pokemon.ts` las funciones asíncronas `obtenerListaPokemon` y `obtenerDetallePokemon` validando el estado de la respuesta HTTP. En `index.tsx` implementamos un buscador y renderizamos la lista con `FlatList` y `PokemonCard`, mostrando indicadores de carga (`ActivityIndicator`), mensajes de ausencia de resultados (`ListEmptyComponent`) y botón de reintento ante fallos de red. Al pulsar un Pokémon se navega a `[id].tsx`, donde se recuperan y muestran sus tipos, medidas, habilidades y estadísticas base.
+3. **Pruebas:** Ejecución en dispositivo móvil/emulador verificando la carga de imágenes desde PokeAPI, el filtrado de búsqueda (incluyendo búsquedas sin coincidencias), la visualización de la ficha de detalle y la gestión de errores al desconectar la red.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la arquitectura del proyecto separando la lógica de red, los componentes visuales y las rutas dinámicas:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/api/pokemon.ts`:** Contiene los tipos TypeScript (`PokemonResumen` y `PokemonDetalle`) y las peticiones HTTP con `fetch` hacia PokeAPI.
+* **`src/components/PokemonCard.tsx`:** Componente reutilizable que muestra el identificador, la imagen oficial y el nombre de cada Pokémon en el listado.
+* **`src/app/stack/p28/_layout.tsx`:** Configura el navegador `Stack` de la Pokédex con sus cabeceras personalizadas.
+* **`src/app/stack/p28/index.tsx`:** Pantalla principal con buscador en tiempo real, `FlatList` y gestión de estados de carga, error y lista vacía.
+* **`src/app/stack/p28/[id].tsx`:** Pantalla de detalle dinámica que consulta los datos completos del Pokémon seleccionado a partir de su identificador.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `stack/p28` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier28a.png)
+![](./img/dossier28b.png)
+![](./img/dossier28c.png)
+
+---
+
+
 
