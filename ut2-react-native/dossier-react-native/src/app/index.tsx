@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Index() {
-  return (    
+  return (
     <SafeAreaView style={styles.contenedor}>
       <ScrollView contentContainerStyle={styles.lista}>
         <Text style={styles.titulo}>Prácticas de React Native con Expo</Text>
@@ -29,6 +29,7 @@ export default function Index() {
         <Link href="/stack/p21" style={styles.enlace}>Práctica 21: Stack con parámetros</Link>
         <Link href="/stack/p22" style={styles.enlace}>Práctica 22: Personalizar cabecera</Link>
         <Link href="/drawer/p23" style={styles.enlace}>Práctica 23: Drawer Navigation</Link>
+        <Link href="/drawer/p24" style={styles.enlace}>Práctica 24: Drawer con Tareas y About</Link>
 
       </ScrollView>
     </SafeAreaView>
