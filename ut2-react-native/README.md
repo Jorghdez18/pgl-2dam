@@ -1928,4 +1928,40 @@ Para esta práctica se ha ampliado el proyecto creando un nuevo espacio de rutas
 
 ---
 
+# Tarea 26:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es desarrollar una aplicación de gestión de mascotas combinando navegación lateral (**`Drawer Navigation`**), navegación por pila (**`Stack Navigation`**) y **rutas dinámicas mediante identificadores** (`[id].tsx`) en Expo Router. De este modo, se evita crear un archivo por cada elemento y se reutilizan componentes modulares (`MascotaCard` y `MascotaDetalle`) para mostrar tanto el listado general como la ficha individual de cada mascota seleccionada.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación del archivo de datos tipado `src/data/mascotas.ts`, los componentes reutilizables `MascotaCard.tsx` y `MascotaDetalle.tsx` en `src/components/`, y el directorio aislado `src/app/drawer/p26/` con su menú lateral (`_layout.tsx`), la pantalla `info.tsx` y la subcarpeta anidada `mascotas/` (`_layout.tsx`, `index.tsx` y `[id].tsx`), registrando la ruta en la navegación raíz y en el índice general.
+2. **Implementación:** Configuramos un `Drawer` personalizado en `src/app/drawer/p26/_layout.tsx` con acceso al listado de mascotas y a la sección informativa. Dentro de `mascotas/index.tsx` renderizamos el catálogo mediante `FlatList` y `MascotaCard`, navegando al pulsar cada tarjeta hacia `/drawer/p26/mascotas/[id]` pasando su identificador, mientras que `[id].tsx` recupera dicho parámetro con `useLocalSearchParams()` y muestra la ficha completa mediante `MascotaDetalle`.
+3. **Pruebas:** Ejecución en el emulador/dispositivo comprobando el despliegue del menú lateral, la visualización fluida de la lista de mascotas y la carga dinámica de los datos correspondientes al pulsar sobre distintos elementos.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado el proyecto combinando componentes reutilizables, menú lateral y rutas dinámicas parametrizadas:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/data/mascotas.ts`:** Define la estructura tipada `Mascota` y el catálogo inicial de animales con sus atributos.
+* **`src/components/MascotaCard.tsx` y `MascotaDetalle.tsx`:** Componentes reutilizables encargados de representar cada tarjeta en el listado y la ficha detallada de la mascota.
+* **`src/app/drawer/p26/_layout.tsx` e `info.tsx`:** Configuran el menú lateral `Drawer` de la aplicación y la pantalla secundaria de información.
+* **`src/app/drawer/p26/mascotas/_layout.tsx`, `index.tsx` y `[id].tsx`:** Gestionan el `Stack` interno, el listado con `FlatList` y la vista dinámica según el identificador recibido.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `drawer/p26` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier26a.png)
+![](./img/dossier26b.png)
+![](./img/dossier26c.png)
+
+---
+
 
