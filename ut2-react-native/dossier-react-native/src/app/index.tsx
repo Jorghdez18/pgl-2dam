@@ -34,6 +34,7 @@ export default function Index() {
         <Link href="/drawer/p26" style={styles.enlace}>Práctica 26: Aplicación de mascotas</Link>
         <Link href="/tabs/p27" style={styles.enlace}>Práctica 27: Tabs combinadas con Stack</Link>
         <Link href="/stack/p28" style={styles.enlace}>Práctica 28: Pokédex (PokeAPI)</Link>
+        <Link href="/practica29" style={styles.enlace}>Práctica 29: Localización del dispositivo</Link>
 
       </ScrollView>
     </SafeAreaView>
