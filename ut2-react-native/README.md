@@ -2200,6 +2200,42 @@ Para esta práctica se ha ampliado la interfaz reutilizando la capa de acceso a 
 
 ---
 
+# Tarea 34:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es desarrollar una aplicación de gestión de productos alimentarios combinando navegación por pestañas (**`Tab Navigation`**) con persistencia local en **`expo-sqlite`**. Para ello, se construye una consulta dinámica mediante sentencias **`SELECT` parametrizadas** (`WHERE`, `LIKE`, `>=`, `<=` y `ORDER BY`) que filtra los registros almacenados por subcadena de nombre, rango de precios y ordenación alfabética controlada por un componente `Switch`.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Creación del módulo de persistencia `src/db/tiendaDb.ts` (tabla `productos` con tipos `INTEGER`, `REAL` y `TEXT`) y del directorio de rutas por pestañas `src/app/tabs/p34/` con su navegador `_layout.tsx` y las pantallas `index.tsx` (alta de alimentos) y `consulta.tsx` (listado con filtros), registrando el acceso en la navegación raíz y en el índice general.
+2. **Implementación:** Programamos en `tiendaDb.ts` las funciones `insertarProducto` (`runAsync`) y `buscarProductos` (`getAllAsync`), construyendo dinámicamente la cláusula `WHERE` con marcadores `?` para evitar inyección SQL y controlando la ordenación ascendente por nombre mediante el estado booleano del `Switch`. En `consulta.tsx` empleamos `useFocusEffect` y `FlatList` para actualizar y mostrar el catálogo cada vez que se añade un artículo o se modifica un filtro.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando el registro de varios productos alimentarios (incluyendo artículos descontinuados), la aplicación combinada de filtros por nombre y precios mínimo/máximo y el cambio instantáneo de ordenación al activar el `Switch`.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la arquitectura del proyecto separando la lógica de consultas SQL parametrizadas de la interfaz por pestañas:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/db/tiendaDb.ts`:** Módulo de base de datos SQLite que crea la tabla `productos` y ejecuta las inserciones y búsquedas parametrizadas (`SELECT ... WHERE ... ORDER BY`).
+* **`src/app/tabs/p34/_layout.tsx`:** Configura el navegador inferior `Tabs` con pestañas diferenciadas para el alta y la consulta del catálogo.
+* **`src/app/tabs/p34/index.tsx`:** Pantalla de registro de productos con validación de campos numéricos y selector `Switch` para marcar artículos descontinuados.
+* **`src/app/tabs/p34/consulta.tsx`:** Vista de consulta reactiva con filtros de texto, rango de precios y ordenación alfabética renderizada mediante `FlatList`.
+* **`src/app/_layout.tsx` e `index.tsx`:** Registro de la carpeta `tabs/p34` en la navegación raíz y adición del enlace en el índice general.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier34a.png)
+![](./img/dossier34b.png)
+
+---
+
+
 
 
 
