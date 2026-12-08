@@ -2237,6 +2237,39 @@ Para estas tres prácticas se ha unificado la arquitectura de la tienda separand
 
 ---
 
+# Tarea 37:
+
+## 🎯 1. Objetivo de la tarea
+El objetivo de esta actividad es ampliar la aplicación de tienda en **`expo-sqlite`** para consultar y representar las categorías junto con todos sus productos asociados (`1:N`) mediante una consulta relacional **`JOIN`**. Para ello, se incorpora una nueva pestaña («Por Categoría») que presenta el listado de categorías mediante **`FlatList`** y muestra debajo de cada una sus artículos vinculados, incluyendo su serialización con **`JSON.stringify()`** para verificar la integridad de los datos sin alterar los formularios previos.
+
+---
+
+## 🛠️ 2. Desarrollo y Pasos Seguidos
+
+1. **Creación:** Ampliación del módulo de persistencia `src/db/tiendaDb.ts` (añadiendo el tipo `CategoriaConProductos` y la función `listarCategoriasConProductos`), creación de la nueva vista `src/app/tabs/p34/resumen.tsx` y registro de la cuarta pestaña en `src/app/tabs/p34/_layout.tsx` conservando intactas las pantallas anteriores.
+2. **Implementación:** Programamos en `tiendaDb.ts` la consulta SQL con `INNER JOIN` entre `productos` y `categorias` ordenada alfabéticamente (`ORDER BY c.nombre, p.nombre`), agrupando los artículos bajo cada categoría. En `resumen.tsx` utilizamos `useFocusEffect` y `FlatList` para mostrar cada categoría con su contador de productos, el desglose visual de sus artículos y el bloque técnico con `JSON.stringify(item.productos)`.
+3. **Pruebas:** Ejecución en dispositivo móvil mediante Expo Go comprobando que al navegar a la pestaña «Por Categoría» aparecen todas las categorías registradas junto a los productos asignados en las prácticas anteriores y su correspondiente representación JSON.
+
+---
+
+## 💻 3. Código Implementado
+
+Para esta práctica se ha ampliado la estructura modular de la tienda manteniendo intactos los formularios existentes:
+
+### 📂 Archivos Creados y Actualizados
+* **`src/db/tiendaDb.ts`:** Incorpora la función `listarCategoriasConProductos()` que ejecuta el `JOIN` entre `productos` y `categorias` y estructura la relación en TypeScript.
+* **`src/app/tabs/p34/resumen.tsx`:** Nueva pestaña que renderiza mediante `FlatList` cada categoría junto con sus productos relacionados y su salida en `JSON.stringify()`.
+* **`src/app/tabs/p34/_layout.tsx`:** Añade la cuarta pestaña («Por Categoría») al navegador inferior `Tabs` sin modificar las rutas previas.
+
+---
+
+## 📸 4. Resultado (Capturas de pantalla)
+
+![](./img/dossier37.png)
+
+---
+
+
 
 
 
