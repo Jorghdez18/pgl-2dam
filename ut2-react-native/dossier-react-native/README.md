@@ -79,3 +79,11 @@ function cambiarCampo<K extends keyof DatosPersona>(campo: K, valor: DatosPerson
 * **Carga paralela (`asociar.tsx`):** Ejecuta **`Promise.all([listarPropietarios(), listarCasas()])`** para cargar ambos selectores simultáneamente.
 * **Eliminación selectiva (`eliminarAsociacionPropietarioCasa` — P39):** Ejecuta `DELETE` únicamente sobre `propietarios_casas` sin borrar propietarios ni viviendas, verificando `resultado.changes`.
 * **Transacción atómica (`saveAtOnce` — P40):** Utiliza **`withExclusiveTransactionAsync(async tx => ...)`** para insertar un lote de casas en bloque; si se produce un error (como una clave primaria duplicada), revierte toda la operación (**`rollback`**) sin dejar datos guardados a medias.
+
+##  6. Conceptos Transversales Frecuentes
+
+* **Validación y conversión (`trim`, `parseFloat`, `isNaN`):** `.trim()` limpia espacios vacíos; `.replace(',', '.')` normaliza comas decimales antes de usar `parseFloat`; `isNaN()` detecta entradas numéricas inválidas antes de insertar en SQLite.
+* **Renderizado condicional (`&&` y `? :`):** `{error && <View>...}` muestra alertas solo cuando existen; `{cargando ? <ActivityIndicator /> : <FlatList />}` alterna entre estado de carga y datos.
+* **`ScrollView` vs `FlatList`:** `ScrollView` carga todo de golpe (ideal para formularios); `FlatList` virtualiza filas visibles para optimizar memoria en listas largas.
+* **`try / catch / finally`:** `try` ejecuta operaciones asíncronas (`fetch`, GPS, SQLite); `catch` evita cierres inesperados capturando errores de red o claves duplicadas; `finally` apaga siempre `setCargando(false)`.
+
